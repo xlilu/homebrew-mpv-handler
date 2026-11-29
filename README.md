@@ -4,12 +4,16 @@
 
 ## 安装
 
+默认分支 `main` 提供正式版 Formula `0.4.2_4`。
+
+首次安装时，运行以下命令安装核心程序并生成应用。已有安装可参阅[配置与升级](#配置与升级)。
+
 ```sh
 brew install xlilu/mpv-handler/mpv-handler
 create-mpv-handler-app
 ```
 
-第二条命令创建 `~/Applications/mpv-handler.app`，并向 macOS 注册两种协议。`mpv-handler://` 直接启动播放，`mpv-handler-debug://` 会打开“终端”窗口，显示输出和错误信息。浏览器首次询问是否打开外部应用时，选择打开。
+`create-mpv-handler-app` 创建 `~/Applications/mpv-handler.app`，并向 macOS 注册两种协议。`mpv-handler://` 直接启动播放，`mpv-handler-debug://` 会打开“终端”窗口，显示输出和错误信息。首次打开调试链接时，macOS 可能会询问是否允许 mpv-handler 控制“终端”。点按“允许”即可查看日志。普通播放无需此权限。浏览器首次询问是否打开外部应用时，选择打开。
 
 如果目标目录已有同名应用，脚本会提示并退出。要先检查新外壳，可指定另一个目录并跳过注册：
 
@@ -25,16 +29,22 @@ create-mpv-handler-app --no-register "$PWD/preview"
 
 ## 配置与升级
 
-默认设置即可使用。自定义播放器、yt-dlp 路径或代理时，可编辑 `~/.config/mpv-handler/config.toml`。需要 cookie 文件时，将其放在 `~/.config/mpv-handler/cookies/`。如果应用环境中的 `XDG_CONFIG_HOME` 是绝对路径，两者都从 `$XDG_CONFIG_HOME/mpv-handler/` 读取。变量未设置或值为相对路径时，使用默认位置。[协议格式](https://github.com/xlilu/mpv-handler/blob/dev/README.zh-Hans.md)
+默认设置即可使用。自定义播放器、yt-dlp 路径或代理时，可编辑 `~/.config/mpv-handler/config.toml`。需要 cookie 文件时，将其放在 `~/.config/mpv-handler/cookies/`。如果应用环境中的 `XDG_CONFIG_HOME` 是绝对路径，两者都从 `$XDG_CONFIG_HOME/mpv-handler/` 读取。变量未设置或值为相对路径时，使用默认位置。[协议格式](https://github.com/xlilu/mpv-handler/blob/850d93df0d08670588ff6a902c533b809eb57079/README.zh-Hans.md)
 
 如果此前的 Homebrew 版本在 `~/Library/Application Support/mpv-handler/` 中保存了配置，可将其中的 `config.toml` 和 `cookies/` 下的文件按原目录结构复制到当前配置目录，跳过已有的同名文件。
+
+如果此前将本地 Tap 切到了 `test` 或 `dev`，请先切回 `main`：
+
+```sh
+git -C "$(brew --repository xlilu/mpv-handler)" switch main
+```
 
 ```sh
 brew update
 brew upgrade xlilu/mpv-handler/mpv-handler
 ```
 
-外壳通过 Homebrew 的 `opt/mpv-handler` 路径调用当前核心。**如果外壳由 Formula `0.4.2_1` 或更早版本生成**，升级后请将旧应用移到废纸篓，再运行 `create-mpv-handler-app` 生成支持调试窗口的新外壳。如果曾指定安装目录，请把同一目录作为参数传给生成命令。
+外壳通过 Homebrew 的 `opt/mpv-handler` 路径调用当前核心。要让调试链接使用本版的 `do script` 实现，请将旧版生成的应用移出安装目录，再运行 `create-mpv-handler-app`。如果曾指定安装目录，请把同一目录作为参数传给生成命令。
 
 ## 卸载
 
