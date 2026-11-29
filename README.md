@@ -4,20 +4,12 @@
 
 ## 安装
 
-`test` 分支提供 Formula `0.4.2_4`，固定使用 `xlilu/mpv-handler` 的 `codex/macos-terminal-debug` 分支提交 [`850d93d`](https://github.com/xlilu/mpv-handler/commit/850d93df0d08670588ff6a902c533b809eb57079)。首次安装或从本 Tap 的 `main`、`dev` 分支切换时，先将本地 Tap 切换到 `test`。
-
-```sh
-brew tap xlilu/mpv-handler
-tap_dir="$(brew --repository xlilu/mpv-handler)"
-git -C "$tap_dir" fetch origin refs/heads/test:refs/remotes/origin/test
-git -C "$tap_dir" switch test
-git -C "$tap_dir" merge --ff-only origin/test
-```
+默认分支 `main` 提供正式版 Formula `0.4.2_4`。
 
 首次安装时，运行以下命令安装核心程序并生成应用。已有安装可参阅[配置与升级](#配置与升级)。
 
 ```sh
-HOMEBREW_NO_AUTO_UPDATE=1 brew install xlilu/mpv-handler/mpv-handler
+brew install xlilu/mpv-handler/mpv-handler
 create-mpv-handler-app
 ```
 
@@ -41,10 +33,15 @@ create-mpv-handler-app --no-register "$PWD/preview"
 
 如果此前的 Homebrew 版本在 `~/Library/Application Support/mpv-handler/` 中保存了配置，可将其中的 `config.toml` 和 `cookies/` 下的文件按原目录结构复制到当前配置目录，跳过已有的同名文件。
 
-如果已安装 `main` 的 `0.4.2_2` 或 `dev` 的 `0.4.2_3`，切换到 `test` 后即可升级。
+如果此前将本地 Tap 切到了 `test` 或 `dev`，请先切回 `main`：
 
 ```sh
-HOMEBREW_NO_AUTO_UPDATE=1 brew upgrade xlilu/mpv-handler/mpv-handler
+git -C "$(brew --repository xlilu/mpv-handler)" switch main
+```
+
+```sh
+brew update
+brew upgrade xlilu/mpv-handler/mpv-handler
 ```
 
 外壳通过 Homebrew 的 `opt/mpv-handler` 路径调用当前核心。要让调试链接使用本版的 `do script` 实现，请将旧版生成的应用移出安装目录，再运行 `create-mpv-handler-app`。如果曾指定安装目录，请把同一目录作为参数传给生成命令。
