@@ -30,6 +30,7 @@ jobs:
           create-mpv-handler-app --no-register "${app%/*}"
           codesign --verify --deep --strict "$app"
           test -n "$(plutil -extract NSAppleEventsUsageDescription raw -o - "$app/Contents/Info.plist")"
+          test ! -e "$app/Contents/Resources/open-url"
           osadecompile "$app/Contents/Resources/Scripts/main.scpt" | grep -F 'do script '
 
       - name: Test the regular URL through the app and the debug launcher on a PTY
@@ -64,7 +65,7 @@ jobs:
               /usr/bin/open -n -a "$app" "$url"
             else
               # An actual Terminal do script event requires the user's Automation consent.
-              XDG_CONFIG_HOME="$base" /usr/bin/script -q /dev/null "$app/Contents/Resources/open-url" "$url" </dev/null
+              XDG_CONFIG_HOME="$base" /usr/bin/script -q /dev/null "$app/Contents/MacOS/mpv-handler" "$url" </dev/null
             fi
             for ((i=0; i<30; i++)); do
               [ -s "$config/received" ] && break
