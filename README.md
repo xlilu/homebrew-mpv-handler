@@ -4,7 +4,7 @@
 
 ## 安装
 
-`remake` 分支提供 Formula `0.4.2_5`，固定使用 `xlilu/mpv-handler` 的 `macos-remake` 分支提交 [`0c8e3fe`](https://github.com/xlilu/mpv-handler/commit/0c8e3feb430954ad6716d63dcfa956de41f3d7f3)。首次安装或从本 Tap 的其他分支切换时，先将本地 Tap 切换到 `remake`。
+`remake` 分支提供 Formula `0.4.2_5`，固定使用 `xlilu/mpv-handler` 的 `macos-remake` 分支提交 [`9078291`](https://github.com/xlilu/mpv-handler/commit/907829138fdf56e85f2136ce1acd28abf89bd85d)。首次安装或从本 Tap 的其他分支切换时，先将本地 Tap 切换到 `remake`。
 
 ```sh
 brew tap xlilu/mpv-handler
@@ -37,7 +37,7 @@ create-mpv-handler-app --no-register "$PWD/preview"
 
 ## 配置与升级
 
-默认设置即可使用。自定义播放器、yt-dlp 路径或代理时，可编辑 `~/.config/mpv-handler/config.toml`。需要 cookie 文件时，将其放在 `~/.config/mpv-handler/cookies/`。如果应用环境中的 `XDG_CONFIG_HOME` 是绝对路径，两者都从 `$XDG_CONFIG_HOME/mpv-handler/` 读取。变量未设置或值为相对路径时，使用默认位置。[协议格式](https://github.com/xlilu/mpv-handler/blob/0c8e3feb430954ad6716d63dcfa956de41f3d7f3/README.zh-Hans.md)
+默认设置即可使用。自定义播放器、yt-dlp 路径或代理时，可编辑 `~/.config/mpv-handler/config.toml`。需要 cookie 文件时，将其放在 `~/.config/mpv-handler/cookies/`。如果应用环境中的 `XDG_CONFIG_HOME` 是绝对路径，两者都从 `$XDG_CONFIG_HOME/mpv-handler/` 读取。变量未设置或值为相对路径时，使用默认位置。[协议格式](https://github.com/xlilu/mpv-handler/blob/907829138fdf56e85f2136ce1acd28abf89bd85d/README.zh-Hans.md)
 
 如果此前的 Homebrew 版本在 `~/Library/Application Support/mpv-handler/` 中保存了配置，可将其中的 `config.toml` 和 `cookies/` 下的文件按原目录结构复制到当前配置目录，跳过已有的同名文件。
 
