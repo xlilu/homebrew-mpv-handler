@@ -1,11 +1,9 @@
 class MpvHandler < Formula
   desc "Open web videos in mpv using browser protocol links"
-  homepage "https://github.com/xlilu/mpv-handler"
-  url "https://github.com/xlilu/mpv-handler/archive/850d93df0d08670588ff6a902c533b809eb57079.tar.gz"
-  version "0.4.2"
-  sha256 "8b6966ff864afc9d38edbc90535786607f7161424e7b9274320d7a23cb90f8c5"
+  homepage "https://github.com/akiirui/mpv-handler"
+  url "https://github.com/akiirui/mpv-handler/archive/refs/tags/v0.4.3.tar.gz"
+  sha256 "9c1d6cf511a7d7225cf44acb3cd5fbe4f16013883174b7236a773099e1ff89a5"
   license "MIT"
-  revision 4
 
   depends_on "rust" => :build
   depends_on :macos
